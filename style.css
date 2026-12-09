@@ -1,0 +1,179 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+header{
+    background:#0f2442;
+    color:white;
+    padding:20px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.release-badge{
+    background:#355c9d;
+    padding:8px 15px;
+    border-radius:20px;
+}
+
+.overall-status{
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+}
+
+.overall-status h3{
+    color:#8a5b00;
+    margin-bottom:15px;
+}
+
+.stats{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.stat{
+    flex:1;
+    min-width:180px;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+}
+
+.operational{
+    background:#d9f7df;
+}
+
+.degraded{
+    background:#fff0c7;
+}
+
+.outage{
+    background:#ffd8dd;
+}
+
+.service-section,
+.incident-section{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:8px;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.badge.operational{
+    background:#d9f7df;
+    color:#146c2e;
+}
+
+.badge.degraded{
+    background:#fff0c7;
+    color:#8a5b00;
+}
+
+.badge.outage{
+    background:#ffd8dd;
+    color:#a8001d;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:10px;
+}
+
+button{
+    background:#1f4e95;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+button:hover{
+    background:#173d77;
+}
+
+.error{
+    color:red;
+    display:block;
+    margin-top:5px;
+}
+
+#message{
+    margin-top:15px;
+    font-weight:bold;
+    color:green;
+}
+
+#empty-state{
+    margin-top:15px;
+    color:#666;
+}
+
+:focus{
+    outline:3px solid #4d90fe;
+}
+
+@media(max-width:768px){
+    .section-header,
+    .stats{
+        flex-direction:column;
+    }
+}
