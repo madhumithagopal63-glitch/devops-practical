@@ -11,14 +11,15 @@ permissions:
   id-token: write
 
 env:
-  SITE_DIR: website
+  SITE_DIR: .
 
 jobs:
   validate:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Check files exist
         run: |
@@ -37,18 +38,20 @@ jobs:
           (echo "incident-form missing" && exit 1)
 
       - name: Validate JavaScript
-        run: node --check "$SITE_DIR/script.js"
+        run: |
+          node --check "$SITE_DIR/script.js"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Artifact
+      - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./website
+          path: .
 
   deploy:
     needs: validate
+
     runs-on: ubuntu-latest
 
     environment:
@@ -56,6 +59,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
