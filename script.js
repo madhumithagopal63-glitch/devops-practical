@@ -1,96 +1,111 @@
 const services = [
-  {
-    name: "Employee Portal",
-    status: "Operational",
-    update: "Sign-in and navigation are working normally."
-  },
-  {
-    name: "Payments API",
-    status: "Degraded",
-    update: "Payment confirmations may take longer than usual."
-  },
-  {
-    name: "Notification Service",
-    status: "Outage",
-    update: "Email notifications are temporarily unavailable."
-  }
+    {
+        name: "Employee Portal",
+        status: "Operational",
+        update: "Sign-in and navigation are working normally."
+    },
+    {
+        name: "Payments API",
+        status: "Operational",
+        update: "Payment confirmations are back to normal."
+    },
+    {
+        name: "Notification Service",
+        status: "Outage",
+        update: "Email notifications are temporarily unavailable."
+    }
 ];
 
-const serviceBody = document.getElementById("service-body");
-const filter = document.getElementById("status-filter");
-const emptyState = document.getElementById("empty-state");
+const tableBody = document.getElementById("serviceTable");
+const filter = document.getElementById("statusFilter");
+const emptyState = document.getElementById("emptyState");
 
-function renderServices(selectedStatus = "All") {
+function renderServices(selectedStatus = "all") {
 
-  serviceBody.innerHTML = "";
+    tableBody.innerHTML = "";
 
-  const filtered =
-    selectedStatus === "All"
-      ? services
-      : services.filter(service => service.status === selectedStatus);
+    let filteredServices = services;
 
-  if (filtered.length === 0) {
-    emptyState.textContent = "No services match this status.";
-    return;
-  }
+    if (selectedStatus !== "all") {
+        filteredServices = services.filter(
+            service => service.status === selectedStatus
+        );
+    }
 
-  emptyState.textContent = "";
+    if (filteredServices.length === 0) {
+        emptyState.classList.remove("hidden");
+    } else {
+        emptyState.classList.add("hidden");
+    }
 
-  filtered.forEach(service => {
-    const row = document.createElement("tr");
+    filteredServices.forEach(service => {
 
-    row.innerHTML = `
-      <td>${service.name}</td>
-      <td>
-        <span class="badge ${service.status.toLowerCase()}">
-          ${service.status}
-        </span>
-      </td>
-      <td>${service.update}</td>
-    `;
+        const row = document.createElement("tr");
 
-    serviceBody.appendChild(row);
-  });
+        row.innerHTML = `
+            <td>${service.name}</td>
+            <td>
+                <span class="badge ${service.status.toLowerCase()}">
+                    ${service.status}
+                </span>
+            </td>
+            <td>${service.update}</td>
+        `;
+
+        tableBody.appendChild(row);
+    });
 }
 
 renderServices();
 
-filter.addEventListener("change", e => {
-  renderServices(e.target.value);
+filter.addEventListener("change", () => {
+    renderServices(filter.value);
 });
 
 const form = document.getElementById("incident-form");
 
-form.addEventListener("submit", function (e) {
+form.addEventListener("submit", (event) => {
 
-  e.preventDefault();
+    event.preventDefault();
 
-  const service = document.getElementById("service").value;
-  const summary = document.getElementById("summary").value.trim();
+    const service = document.getElementById("service").value;
+    const summary = document.getElementById("summary").value.trim();
 
-  const serviceError = document.getElementById("service-error");
-  const summaryError = document.getElementById("summary-error");
-  const message = document.getElementById("message");
+    const serviceError =
+        document.getElementById("serviceError");
 
-  serviceError.textContent = "";
-  summaryError.textContent = "";
-  message.textContent = "";
+    const summaryError =
+        document.getElementById("summaryError");
 
-  let valid = true;
+    const message =
+        document.getElementById("message");
 
-  if (!service) {
-    serviceError.textContent = "Please select a service.";
-    valid = false;
-  }
+    serviceError.textContent = "";
+    summaryError.textContent = "";
+    message.textContent = "";
 
-  if (summary.length < 10 || summary.length > 120) {
-    summaryError.textContent =
-      "Incident summary must be between 10 and 120 characters.";
-    valid = false;
-  }
+    let valid = true;
 
-  if (!valid) return;
+    if (!service) {
+        serviceError.textContent =
+            "Please select a service.";
+        valid = false;
+    }
 
-  message.textContent =
-    `Demo report accepted for ${service}`;
+    if (summary.length < 10 || summary.length > 120) {
+        summaryError.textContent =
+            "Summary must be between 10 and 120 characters.";
+        valid = false;
+    }
+
+    if (!valid) {
+        return;
+    }
+
+    message.style.color = "green";
+
+    message.textContent =
+        `Demo report accepted for ${service}`;
+
+    form.reset();
 });

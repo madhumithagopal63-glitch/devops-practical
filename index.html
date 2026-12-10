@@ -7,55 +7,44 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <div class="container">
-
     <header>
         <div>
             <h1>Service Status Dashboard</h1>
             <p>IT Operations · Demo Environment</p>
         </div>
-
-        <span class="release-badge">Release v1</span>
+        <span class="release">Release v2</span>
     </header>
-
-    <section class="overall-status">
-        <h3>⚠ Some services are affected</h3>
-
-        <div class="stats">
-            <div class="stat operational">
-                <strong>1</strong>
-                <span>Operational</span>
-            </div>
-
-            <div class="stat degraded">
-                <strong>1</strong>
-                <span>Degraded</span>
-            </div>
-
-            <div class="stat outage">
-                <strong>1</strong>
-                <span>Outage</span>
-            </div>
+    <section class="alert">
+        Some services are affected
+    </section>
+    <section class="summary">
+        <div class="card operational">
+            <h3>2</h3>
+            <p>Operational</p>
+        </div>
+        <div class="card degraded">
+            <h3>0</h3>
+            <p>Degraded</p>
+        </div>
+        <div class="card outage">
+            <h3>1</h3>
+            <p>Outage</p>
         </div>
     </section>
-
-    <section class="service-section">
-
-        <div class="section-header">
+    <section class="services">
+        <div class="filter-row">
             <h2>Service Status</h2>
-
             <div>
-                <label for="status-filter">Filter by status</label>
-                <select id="status-filter">
-                    <option value="All">All statuses</option>
+                <label for="statusFilter">Filter by status</label>
+                <select id="statusFilter">
+                    <option value="all">All statuses</option>
                     <option value="Operational">Operational</option>
                     <option value="Degraded">Degraded</option>
                     <option value="Outage">Outage</option>
                 </select>
             </div>
         </div>
-
         <table>
             <thead>
                 <tr>
@@ -64,20 +53,15 @@
                     <th>Latest Update</th>
                 </tr>
             </thead>
-
-            <tbody id="service-body">
-            </tbody>
+            <tbody id="serviceTable"></tbody>
         </table>
-
-        <p id="empty-state"></p>
+        <p id="emptyState" class="hidden">
+            No services match this status.
+        </p>
     </section>
-
     <section class="incident-section">
-
         <h2>Report an Incident</h2>
-
         <form id="incident-form">
-
             <div class="form-group">
                 <label for="service">Service</label>
                 <select id="service">
@@ -86,29 +70,26 @@
                     <option>Payments API</option>
                     <option>Notification Service</option>
                 </select>
-                <small class="error" id="service-error"></small>
+                <span id="serviceError" class="error"></span>
             </div>
-
             <div class="form-group">
-                <label for="summary">Incident Summary</label>
+                <label for="summary">
+                    Incident Summary
+                </label>
                 <textarea
                     id="summary"
                     rows="4"
-                    placeholder="Describe what happened (10-120 characters)"
-                ></textarea>
-                <small class="error" id="summary-error"></small>
+                    placeholder="Describe what happened">
+                </textarea>
+                <span id="summaryError" class="error"></span>
             </div>
-
-            <button type="submit">Submit Demo Report</button>
-
-            <p id="message"></p>
-
+            <button type="submit">
+                Submit Demo Report
+            </button>
+            <div id="message"></div>
         </form>
-
     </section>
-
 </div>
-
 <script src="app.js"></script>
 </body>
 </html>
